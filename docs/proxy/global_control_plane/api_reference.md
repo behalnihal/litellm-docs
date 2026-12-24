@@ -296,6 +296,7 @@ A successful PUT commits a desired revision before all data planes apply it. The
 | `applied` | The target applied the current revision and its managed values match. |
 | `drifted` | The target applied the current revision, but a managed value differs. The reconciler repairs it. |
 | `error` | A regional read or write failed for a reason other than reachability. Check `last_error`. |
+| `deleted` | The target was removed from the desired state or the fleet resource was deleted, and the regional deletion finished. |
 
 ### Release, delete, or inspect drift
 
@@ -310,6 +311,7 @@ These operations apply to managed teams, models, and virtual keys. In the paths 
 | `GET` | `/api/v1/fleet/drift` | `fleet:read` | Report missing resources, changed fields, and reconciliation state on the visible data planes. Only callers with `fleet:write` also see unmanaged resources. The response includes `items`, `partial`, and `unreachable`. |
 
 To stop managing a model or key on a target but keep the regional resource, use release. Removing that target from the resource's desired state queues deletion instead.
+
 ### Usage {#usage}
 
 | Method | Path | Required scope | Response |
